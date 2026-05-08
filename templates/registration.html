@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- content-section-starts -->
+<div class="blog-content">
+    <div class="container">
+        <div class="wrapper">
+            <div class="contact">
+                <h3>Registration</h3>
+
+                <div class="section group">
+                    <div class="col span_2_of_4">
+                        <div class="contact-form">
+                            <h2 class="style">Contributor Registration</h2>
+
+                            <form method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+
+                                <div>
+                                    <span><label>Profile Photo</label></span>
+                                    <span>
+                                        <input name="photo" type="file" class="textbox" required>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Full Name</label></span>
+                                    <span>
+                                        <input name="name" type="text" class="textbox"
+                                            placeholder="Enter full name" required>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Bio / Description</label></span>
+                                    <span>
+                                        <textarea name="bio" class="textbox"
+                                            placeholder="Brief description about yourself"></textarea>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Address</label></span>
+                                    <span>
+                                        <textarea name="address" class="textbox"
+                                            placeholder="Enter full address" required></textarea>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Mobile Number</label></span>
+                                    <span>
+                                        <input name="mobile" type="text" class="textbox"
+                                            placeholder="Enter mobile number" required>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Password</label></span>
+                                    <span>
+                                        <input name="password" type="password" class="textbox"
+                                            placeholder="Create password" required>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Confirm Password</label></span>
+                                    <span>
+                                        <input name="confirm_password" type="password" class="textbox"
+                                            placeholder="Re-enter password" required>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <button class="button">Register</button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

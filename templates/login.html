@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- content-section-starts -->
+<div class="blog-content">
+    <div class="container">
+        <div class="wrapper">
+            <div class="contact">
+                <h3>Login</h3>
+
+                <div class="section group">
+                    <div class="col span_2_of_4">
+                        <div class="contact-form">
+                            <h2 class="style">User Login</h2>
+
+                            <form method="post">
+                                {% csrf_token %}
+
+                                <div>
+                                    <span><label>Login As</label></span>
+                                    <span>
+                                        <select name="role" class="textbox" required>
+                                            <option value="">-- Select Role --</option>
+                                            <option value="ADMIN">Admin</option>
+                                            <option value="CONTRIBUTOR">Contributor</option>
+                                        </select>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Mobile Number</label></span>
+                                    <span>
+                                        <input name="mobile" type="text" class="textbox"
+                                            placeholder="Enter registered mobile number" required>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Password</label></span>
+                                    <span>
+                                        <input name="password" type="password" class="textbox"
+                                            placeholder="Enter password" required>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <button class="button">Login</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "contributor/base.html" %}
+{% block content %}
+<!-- content-section-starts -->
+<div class="blog-content">
+    <div class="container">
+        <div class="wrapper">
+            <div class="contact">
+                <h3>Add Plant</h3>
+
+                <div class="section group">
+                    <div class="col span_2_of_4">
+                        <div class="contact-form">
+                            <h2 class="style">Plant Information</h2>
+
+                            <form method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+
+                                <div>
+                                    <span><label>Plant Name</label></span>
+                                    <span>
+                                        <input name="plant_name" type="text" class="textbox"
+                                               placeholder="Enter plant name" required>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Local / Regional Name</label></span>
+                                    <span>
+                                        <input name="local_name" type="text" class="textbox"
+                                               placeholder="Enter local plant name">
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Season</label></span>
+                                    <span>
+                                        <select name="season" class="textbox" required>
+                                            <option value="">-- Select Season --</option>
+                                            <option value="MONSOON">Monsoon</option>
+                                            <option value="WINTER">Winter</option>
+                                            <option value="SUMMER">Summer</option>
+                                            <option value="ALL">All Seasons</option>
+                                        </select>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Description / Traditional Use</label></span>
+                                    <span>
+                                        <textarea name="description" class="textbox"
+                                                  placeholder="Describe traditional usage, habitat, or identification"
+                                                  style="height:100px;" required></textarea>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Nutritional Information</label></span>
+                                    <span>
+                                        <textarea name="nutritional_info" class="textbox"
+                                                  placeholder="Describe nutritional benefits (optional)"
+                                                  style="height:80px;"></textarea>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Plant Photo</label></span>
+                                    <span>
+                                        <input name="plant_image" type="file" class="textbox" required>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span><label>Location / Village</label></span>
+                                    <span>
+                                        <input name="location" type="text" class="textbox"
+                                               placeholder="Enter village or area name" required>
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <button class="button">Submit Plant</button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends "contributor/base.html" %}
+{% block content %}
+<!-- content-section-starts -->
+<div class="blog-content">
+    <div class="container">
+        <div class="wrapper">
+            <div class="contact">
+                <h3>My Plants</h3>
+
+                {% if plants %}
+                    {% for plant in plants %}
+                    <div class="section group" style="margin-bottom:30px;">
+                        <div class="col span_2_of_4">
+                            <div class="contact-form">
+                                <h2 class="style">
+                                    {{ plant.plant_name }}
+                                    {% if plant.is_verified %}
+                                        <span style="color:green;font-size:13px;">(Verified)</span>
+                                    {% else %}
+                                        <span style="color:red;font-size:13px;">(Pending)</span>
+                                    {% endif %}
+                                </h2>
+                              
+                                <form method="post" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="update">
+                                    <input type="hidden" name="plant_id" value="{{ plant.id }}">
+
+                                    <div>
+                                        <span><label>Plant Name</label></span>
+                                        <span>
+                                            <input name="plant_name" type="text" class="textbox"
+                                                   value="{{ plant.plant_name }}" required>
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <span><label>Local / Regional Name</label></span>
+                                        <span>
+                                            <input name="local_name" type="text" class="textbox"
+                                                   value="{{ plant.local_name }}">
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <span><label>Season</label></span>
+                                        <span>
+                                            <select name="season" class="textbox" required>
+                                                <option value="MONSOON" {% if plant.season == "MONSOON" %}selected{% endif %}>Monsoon</option>
+                                                <option value="WINTER" {% if plant.season == "WINTER" %}selected{% endif %}>Winter</option>
+                                                <option value="SUMMER" {% if plant.season == "SUMMER" %}selected{% endif %}>Summer</option>
+                                                <option value="ALL" {% if plant.season == "ALL" %}selected{% endif %}>All Seasons</option>
+                                            </select>
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <span><label>Description / Traditional Use</label></span>
+                                        <span>
+                                            <textarea name="description" class="textbox"
+                                                      style="height:100px;" required>{{ plant.description }}</textarea>
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <span><label>Nutritional Information</label></span>
+                                        <span>
+                                            <textarea name="nutritional_info" class="textbox"
+                                                      style="height:80px;">{{ plant.nutritional_info }}</textarea>
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <span><label>Current Photo</label></span>
+                                        <span>
+                                            <img src="{{ plant.plant_image.url }}" style="width:120px;border:1px solid #ccc;">
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <span><label>Change Photo</label></span>
+                                        <span>
+                                            <input name="plant_image" type="file" class="textbox">
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <span><label>Location / Village</label></span>
+                                        <span>
+                                            <input name="location" type="text" class="textbox"
+                                                   value="{{ plant.location }}" required>
+                                        </span>
+                                    </div>
+
+                                    <div style="margin-top:15px;">
+                                        <button class="button">Update</button>
+                                    </div>
+                                </form>
+                               
+                                <form method="post" style="margin-top:10px;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="delete">
+                                    <input type="hidden" name="plant_id" value="{{ plant.id }}">
+                                    <button class="button" style="background:#dc3545;">Delete</button>
+                                </form>
+
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p style="text-align:center;">No plants added yet.</p>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

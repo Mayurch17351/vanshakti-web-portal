@@ -1,0 +1,121 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<!-- content-section-starts -->
+<div class="blog-content">
+    <div class="container">
+        <div class="wrapper">
+            <div class="contact">
+                <h3>All Plants</h3>
+
+                <div class="section group">
+                    <div class="col span_4_of_4">
+                        <div class="contact-form">
+                            <h2 class="style">Plant Submissions</h2>
+
+                            {% if plants %}
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Plant Name</th>
+                                        <th>Contributor</th>
+                                        <th>Season</th>
+                                        <th>Location</th>
+                                        <th>Status</th>
+                                        <th>Image</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for plant in plants %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ plant.plant_name }}</td>
+                                        <td>{{ plant.contributor.name }}</td>
+                                        <td>{{ plant.get_season_display }}</td>
+                                        <td>{{ plant.location }}</td>
+                                        <td>
+                                            {% if plant.is_verified %}
+                                                <span style="color:green;">Verified</span>
+                                            {% else %}
+                                                <span style="color:red;">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if plant.plant_image %}
+                                            <img src="{{ plant.plant_image.url }}" width="60">
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                           
+                                            {% if not plant.is_verified %}
+                                            <form method="post" style="display:inline;">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="action" value="verify">
+                                                <input type="hidden" name="plant_id" value="{{ plant.id }}">
+                                                <button class="btn btn-success">Verify</button>
+                                            </form>
+                                            {% endif %}
+                                           
+                                            {% if plant.is_verified %}
+                                            <form method="post" style="display:inline;">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="action" value="unverify">
+                                                <input type="hidden" name="plant_id" value="{{ plant.id }}">
+                                                <button class="btn btn-warning">Unverify</button>
+                                            </form>
+                                            {% endif %}
+                                           
+                                            <details>
+                                                <summary class="btn btn-info" style="cursor:pointer;">Edit</summary>
+                                                <form method="post" enctype="multipart/form-data">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="action" value="update">
+                                                    <input type="hidden" name="plant_id" value="{{ plant.id }}">
+
+                                                    <input class="textbox" type="text" name="plant_name" value="{{ plant.plant_name }}" required>
+                                                    <input class="textbox" type="text" name="local_name" value="{{ plant.local_name }}">
+                                                    <select name="season" class="textbox">
+                                                        <option value="MONSOON" {% if plant.season == "MONSOON" %}selected{% endif %}>Monsoon</option>
+                                                        <option value="WINTER" {% if plant.season == "WINTER" %}selected{% endif %}>Winter</option>
+                                                        <option value="SUMMER" {% if plant.season == "SUMMER" %}selected{% endif %}>Summer</option>
+                                                        <option value="ALL" {% if plant.season == "ALL" %}selected{% endif %}>All Seasons</option>
+                                                    </select>
+
+                                                    <textarea class="textbox" name="description">{{ plant.description }}</textarea>
+                                                    <textarea class="textbox" name="nutritional_info">{{ plant.nutritional_info }}</textarea>
+                                                    <input class="textbox" type="text" name="location" value="{{ plant.location }}">
+                                                    <input class="textbox" type="file" name="plant_image">
+
+                                                    <button class="button">Update</button>
+                                                </form>
+                                            </details>
+                                           
+                                            <form method="post" style="display:inline;">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="action" value="delete">
+                                                <input type="hidden" name="plant_id" value="{{ plant.id }}">
+                                                <button class="btn btn-danger" onclick="return confirm('Delete this plant?');">
+                                                    Delete
+                                                </button>
+                                            </form>
+
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                            {% else %}
+                                <p>No plant submissions found.</p>
+                            {% endif %}
+
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

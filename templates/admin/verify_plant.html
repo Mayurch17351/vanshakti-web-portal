@@ -1,0 +1,67 @@
+{% extends "admin/base.html" %}
+{% block content %}
+
+<!-- content-section-starts -->
+<div class="blog-content">
+    <div class="container">
+        <div class="wrapper">
+            <div class="contact">
+                <h3>Verify Plants</h3>
+
+                {% if plants %}
+                <div class="section group">
+
+                    {% for plant in plants %}
+                    <div class="col span_2_of_4">
+                        <div class="contact-form">
+                            <h2 class="style">{{ plant.plant_name }}</h2>
+
+                            <p><strong>Local Name:</strong> {{ plant.local_name|default:"-" }}</p>
+                            <p><strong>Season:</strong> {{ plant.season }}</p>
+                            <p><strong>Description:</strong><br>{{ plant.description }}</p>
+
+                            {% if plant.nutritional_info %}
+                            <p><strong>Nutritional Info:</strong><br>{{ plant.nutritional_info }}</p>
+                            {% endif %}
+
+                            <p><strong>Location:</strong> {{ plant.location }}</p>
+
+                            <div style="margin:10px 0;">
+                                <img src="{{ plant.plant_image.url }}"
+                                     style="width:100%; max-height:250px; object-fit:cover; border-radius:6px;">
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <form method="post" style="display:inline;">
+                                {% csrf_token %}
+                                <input type="hidden" name="plant_id" value="{{ plant.id }}">
+                                <input type="hidden" name="action" value="approve">
+                                <button class="button" style="background:green;">Approve</button>
+                            </form>
+
+                            <form method="post" style="display:inline;">
+                                {% csrf_token %}
+                                <input type="hidden" name="plant_id" value="{{ plant.id }}">
+                                <input type="hidden" name="action" value="reject">
+                                <button class="button" style="background:red;">Reject</button>
+                            </form>
+
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <div class="clearfix"></div>
+                </div>
+
+                {% else %}
+                <p style="padding:20px; font-size:16px;">
+                    ✅ No plants pending verification.
+                </p>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
